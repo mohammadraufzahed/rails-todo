@@ -1,4 +1,5 @@
-<div class="w-full h-max flex items-start justify-start">
+<div class="w-full h-max flex flex-col items-start justify-start gap-6">
+  <%= link_to "Create" , todos_new_path, class: "px-4 py-2 rounded-sm bg-green-400 text-white font-semibold transition-all duration-150 hover:bg-green-300 cursor-pointer" %>
   <%= turbo_frame_tag "todos", class: "w-full" do %>
     <%= render partial: "todo", collection: @todos, as: :todo %> 
   <% end %>

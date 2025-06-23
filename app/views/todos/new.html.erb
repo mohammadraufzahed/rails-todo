@@ -1,0 +1,20 @@
+<div class="w-11/12 max-w-xl p-4 bg-gray-100 rounded-sm mx-auto flex flex-col items-center justify-center gap-4">
+  <h2 class="font-bold text-xl md:3xl">Create</h2>
+
+  <%= form_with(model: @todo, url: @todo.new_record? ? todos_create_path : todos_update_path(@todo), html: { class: "w-full flex flex-col items-center justify-start gap-3" }) do |form| %>
+    <div class="w-full h-max flex flex-col items-start justify-start gap-2">
+      <%= form.label :title, class: "font-normal text-base" %>
+      <%= form.text_field :title, autofocus: true, class: "w-full h-10 rounded-sm text-base font-medium px-4 py-2 bg-white" %>
+    </div>
+
+    <div class="w-full h-max flex flex-col items-start justify-start gap-2">
+      <%= form.label :description, class: "font-normal text-base" %>
+      <%= form.textarea :description, class: "w-full h-10 rounded-sm text-base font-medium px-4 py-2 bg-white" %>
+    </div>
+
+    <%= form.submit class: "font-semibold text-md p-4 py-2 transition-all duration-150 bg-white rounded-sm cursor-pointer" %>
+  <% end %>
+</div>
+
+
+

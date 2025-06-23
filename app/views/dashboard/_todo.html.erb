@@ -1,16 +1,18 @@
 <turbo-frame id="<%= dom_id(todo) %>">
-  <div class="w-full bg-gray-200 flex items-center justify-between gap-3 rounded-sm px-4 py-2 min-h-[50px]">
-    <span><%= todo.title %></span>
-    
-    <div class="w-max flex items-center justify-center gap-2">
-        <span>Updated at: <%= todo.updated_at %></span>
-        <% if todo.status_created? %>
-        <%= button_to "Start", todos_mark_as_in_progress_path(todo), method: :patch, form: { data: { turbo_stream: true } }, class: "bg-yellow-500 text-white px-2 py-1 rounded" %>
-        <% elsif todo.status_in_progress? %>
-        <%= button_to "Complete", todos_mark_as_complete_path(todo), method: :patch, form: { data: { turbo_stream: true } }, class: "bg-green-600 text-white px-2 py-1 rounded" %>
-        <% elsif todo.status_completed? %>
-        <span class="text-green-700 font-bold">✅ Completed</span>
-        <% end %>
+  <a href="<%= todos_edit_path(todo) %>">
+    <div class="w-full bg-gray-200 flex items-center justify-between gap-3 rounded-sm px-4 py-2 min-h-[50px]">
+      <span><%= todo.title %></span>
+      
+      <div class="w-max flex items-center justify-center gap-2">
+          <span>Updated at: <%= todo.updated_at %></span>
+          <% if todo.status_created? %>
+          <%= button_to "Start", todos_mark_as_in_progress_path(todo), method: :patch, form: { data: { turbo_stream: true } }, class: "bg-yellow-500 text-white px-2 py-1 rounded" %>
+          <% elsif todo.status_in_progress? %>
+          <%= button_to "Complete", todos_mark_as_complete_path(todo), method: :patch, form: { data: { turbo_stream: true } }, class: "bg-green-600 text-white px-2 py-1 rounded" %>
+          <% elsif todo.status_completed? %>
+          <span class="text-green-700 font-bold">✅ Completed</span>
+          <% end %>
+      </div>
     </div>
-  </div>
+  </a>
 </turbo-frame>
