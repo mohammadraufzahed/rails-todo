@@ -1,29 +1,32 @@
-<h2>Sign up</h2>
+<div class="w-11/12 max-w-xl p-4 bg-gray-100 rounded-sm mx-auto flex flex-col items-center justify-center gap-4">
+  <h2 class="font-bold text-xl md:3xl">Register</h2>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "w-full flex flex-col items-center justify-start gap-3" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+    <div class="w-full h-max flex flex-col items-start justify-start gap-2">
+      <%= f.label :email, class: "font-normal text-base" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full h-10 rounded-sm text-base font-medium px-4 py-2 bg-white" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
+    <div class="w-full h-max flex flex-col items-start justify-start gap-2">
+      <%= f.label :password, class: "font-normal text-base" %>
+      <% if @minimum_password_length %>
+      <em>(<%= @minimum_password_length %> characters minimum)</em>
+      <% end %>
+      <%= f.password_field :password, autocomplete: "new-password", class: "w-full h-10 rounded-sm text-base font-medium px-4 py-2 bg-white" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+    <div class="w-full h-max flex flex-col items-start justify-start gap-2">
+      <%= f.label :password_confirmation, class: "font-normal text-base" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full h-10 rounded-sm text-base font-medium px-4 py-2 bg-white" %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
+    <div class="actions">
+      <%= f.submit "Sign up", class: "font-semibold text-md p-4 py-2 transition-all duration-150 bg-white rounded-sm cursor-pointer" %>
+    </div>
+  <% end %>
 
-<%= render "devise/shared/links" %>
+  <%= render "devise/shared/links" %>
+</div>
+
